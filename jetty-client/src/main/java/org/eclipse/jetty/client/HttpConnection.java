@@ -29,6 +29,7 @@ import org.eclipse.jetty.client.util.BytesRequestContent;
 import org.eclipse.jetty.http.HttpField;
 import org.eclipse.jetty.http.HttpFields;
 import org.eclipse.jetty.http.HttpHeader;
+import org.eclipse.jetty.http.HttpMethod;
 import org.eclipse.jetty.io.CyclicTimeouts;
 import org.eclipse.jetty.util.Attachable;
 import org.eclipse.jetty.util.HttpCookieStore;
@@ -179,7 +180,9 @@ public abstract class HttpConnection implements IConnection, Attachable
             if (!headers.contains(HttpHeader.HOST.asString()))
             {
                 URI uri = request.getURI();
-                if (uri != null)
+                if (HttpMethod.CONNECT.is(request.getMethod()))
+                    request.addHeader(new HttpField(HttpHeader.HOST, path));
+                else if (uri != null)
                     request.addHeader(new HttpField(HttpHeader.HOST, uri.getAuthority()));
                 else
                     request.addHeader(getHttpDestination().getHostField());
