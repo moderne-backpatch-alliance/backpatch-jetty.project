@@ -34,12 +34,16 @@ import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 
 import org.eclipse.jetty.http.BadMessageException;
+import org.eclipse.jetty.http.ComplianceViolation;
+import org.eclipse.jetty.http.HttpCompliance;
 import org.eclipse.jetty.http.HttpField;
 import org.eclipse.jetty.http.HttpFields;
 import org.eclipse.jetty.http.HttpGenerator;
 import org.eclipse.jetty.http.HttpHeader;
 import org.eclipse.jetty.http.HttpHeaderValue;
+import org.eclipse.jetty.http.HttpScheme;
 import org.eclipse.jetty.http.HttpStatus;
+import org.eclipse.jetty.http.HttpURI;
 import org.eclipse.jetty.http.HttpVersion;
 import org.eclipse.jetty.http.MetaData;
 import org.eclipse.jetty.io.ByteBufferPool;
@@ -1595,8 +1599,59 @@ public abstract class HttpChannel implements Runnable, HttpOutput.Interceptor
                 if (_request.isHandled())
                     return;
             }
+            checkAuthority();
             getServer().handle(HttpChannel.this);
         }
+    }
+
+    private void checkAuthority()
+    {
+        // The request line or :authority as received: Request.getHttpURI() carries the server name when the Host is empty.
+        MetaData.Request metaData = _request.getMetaData();
+        if (authorityMatches(metaData.getURI(), metaData.getFields().get(HttpHeader.HOST)))
+            return;
+
+        HttpCompliance httpCompliance = getHttpConfiguration().getHttpCompliance();
+        HttpCompliance.Violation violation = HttpCompliance.Violation.MISMATCHED_AUTHORITY;
+        if (httpCompliance.allows(violation))
+        {
+            ComplianceViolation.Listener listener = _request.getComplianceViolationListener();
+            if (listener != null)
+                listener.onComplianceViolation(httpCompliance, violation, "Authority!=Host");
+        }
+        else
+        {
+            throw new BadMessageException("Authority!=Host");
+        }
+    }
+
+    private static boolean authorityMatches(HttpURI httpURI, String host)
+    {
+        String authority = httpURI.getAuthority();
+        // Either both are null or only one is present.
+        if (authority == null || host == null)
+            return true;
+
+        // Both are present, must match.
+
+        // Direct hit, hosts must be compared ignoring case.
+        if (authority.equalsIgnoreCase(host))
+            return true;
+
+        // Handle default ports: example.com matches example.com:80.
+        String scheme = httpURI.getScheme();
+        int defaultPort = HttpScheme.HTTPS.is(scheme) || HttpScheme.WSS.is(scheme) ? 443
+            : HttpScheme.HTTP.is(scheme) || HttpScheme.WS.is(scheme) ? 80 : -1;
+        int uriPort = httpURI.getPort();
+        int effectiveURIPort = uriPort <= 0 ? defaultPort : uriPort;
+        HostPort hostPort = new HostPort(host);
+        int port = hostPort.getPort();
+        int effectiveHostPort = port <= 0 ? defaultPort : port;
+        if (effectiveURIPort != effectiveHostPort)
+            return false;
+
+        // Same effective port, compare hosts ignoring case.
+        return hostPort.getHost().equalsIgnoreCase(httpURI.getHost());
     }
 
     private class AsyncDispatchable implements Dispatchable
