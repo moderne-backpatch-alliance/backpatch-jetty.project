@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 10.0.26.1-backpatch-00001
+release: 10.0.26.1-backpatch-00002
 baseline: v10.0.26+backpatch.baseline
 fixes:
   - cve: CVE-2025-11143
@@ -12,12 +12,20 @@ fixes:
       - org.eclipse.jetty:jetty-util
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-client
-    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00001 (backpatch-jetty.project@d213eb6).
+    note: Carried from 10.0.26.1-backpatch-00001; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00001 (backpatch-jetty.project@d213eb6).
+  - cve: CVE-2026-2332
+    upstream_fix_url: https://github.com/jetty/jetty.project/commit/ff9eb742492d6dc3191bcd49668b1bce1e620d57
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-2332
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jetty.project/compare/fb88ad0~1...d61f8c9
+    basis: adapted
+    artifacts:
+      - org.eclipse.jetty:jetty-http
+    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00002 (backpatch-jetty.project@fb88ad0..d61f8c9).
 tests:
-  commit: d213eb670d3bde5344c01d5de521957e9f3d9e4e
+  commit: d61f8c939db6fbd8d0aa80914fd0c532338ee78e
   command: mvn -B -T1 -pl jetty-util,jetty-http,jetty-client,jetty-server,tests/test-http-client-transport -am -DexcludedGroups=external,large-disk-resource,stress,slow,flaky -Dnjord.basedir=/tmp/.njord -Dmaven.buildNumber.skip=true -Dmaven.test.failure.ignore=true clean package
   runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: jetty-util-10.0.26.1-backpatch-00001-tests.zip
-  report_sha256: 19dc4e77ed60d1b6a6ecd22d9e4ad4a8dbfded1ae36439713e9658dbb60b0a4b
+  report: jetty-http-10.0.26.1-backpatch-00002-tests.zip
+  report_sha256: 7870d5e5b7b684f26b3e4a0261268c9d08bfcff58c18cb8c165891ac28682117
   result: pass
-  note: 9574 tests at the patch commit, 268 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 10.0.26 jars name Build-Jdk-Spec 17).
+  note: 9583 tests at the patch commit, 268 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 10.0.26 jars name Build-Jdk-Spec 17).
