@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 10.0.26.1-backpatch-00003
+release: 10.0.26.1-backpatch-00004
 baseline: v10.0.26+backpatch.baseline
 fixes:
   - cve: CVE-2025-11143
@@ -12,7 +12,7 @@ fixes:
       - org.eclipse.jetty:jetty-util
       - org.eclipse.jetty:jetty-http
       - org.eclipse.jetty:jetty-client
-    note: Carried from 10.0.26.1-backpatch-00001; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00001 (backpatch-jetty.project@d213eb6).
+    note: Carried from 10.0.26.1-backpatch-00001; a superseded fix, ported onto 10.0.26 at 10.0.26.1-backpatch-00001 (backpatch-jetty.project@d213eb6).
   - cve: CVE-2026-2332
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/ff9eb742492d6dc3191bcd49668b1bce1e620d57
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-2332
@@ -20,7 +20,7 @@ fixes:
     basis: adapted
     artifacts:
       - org.eclipse.jetty:jetty-http
-    note: Carried from 10.0.26.1-backpatch-00002; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00002 (backpatch-jetty.project@fb88ad0..d61f8c9).
+    note: Carried from 10.0.26.1-backpatch-00002; a superseded fix, ported onto 10.0.26 at 10.0.26.1-backpatch-00002 (backpatch-jetty.project@fb88ad0..d61f8c9).
   - cve: CVE-2026-6790
     upstream_fix_url: https://github.com/jetty/jetty.project/commit/cbca3076f7c914a232e7a8b22fa95fbf7e67a6cc
     advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6790
@@ -29,12 +29,43 @@ fixes:
     artifacts:
       - org.eclipse.jetty:jetty-client
       - org.eclipse.jetty:jetty-server
-    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00003 (backpatch-jetty.project@e86e464).
+    note: Carried from 10.0.26.1-backpatch-00003; a superseded fix, ported onto 10.0.26 at 10.0.26.1-backpatch-00003 (backpatch-jetty.project@e86e464).
+  - cve: CVE-2025-11143
+    upstream_fix_url: https://github.com/jetty/jetty.project/commit/1e95549f1aa70c1760de8f6b0b96e2a01a7148ee
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2025-11143
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jetty.project/commit/7b6db28
+    basis: backport
+    artifacts:
+      - org.eclipse.jetty:jetty-util
+      - org.eclipse.jetty:jetty-http
+      - org.eclipse.jetty:jetty-client
+      - org.eclipse.jetty:jetty-runner
+    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00004 (backpatch-jetty.project@7b6db28).
+  - cve: CVE-2026-2332
+    upstream_fix_url: https://github.com/jetty/jetty.project/commit/ff9eb742492d6dc3191bcd49668b1bce1e620d57
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-2332
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jetty.project/commit/7b6db28
+    basis: adapted
+    artifacts:
+      - org.eclipse.jetty:jetty-http
+      - org.eclipse.jetty:jetty-client
+      - org.eclipse.jetty:jetty-runner
+    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00004 (backpatch-jetty.project@7b6db28).
+  - cve: CVE-2026-6790
+    upstream_fix_url: https://github.com/jetty/jetty.project/commit/cbca3076f7c914a232e7a8b22fa95fbf7e67a6cc
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-6790
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-jetty.project/commit/7b6db28
+    basis: adapted
+    artifacts:
+      - org.eclipse.jetty:jetty-client
+      - org.eclipse.jetty:jetty-server
+      - org.eclipse.jetty:jetty-runner
+    note: New in this release; ported onto 10.0.26; fixed at 10.0.26.1-backpatch-00004 (backpatch-jetty.project@7b6db28).
 tests:
-  commit: e86e464ae63cbf9e4f28effffb43f5a948737b83
+  commit: 7b6db280d0853ef46b6d3483077698a21465ff27
   command: mvn -B -T1 -pl jetty-util,jetty-http,jetty-client,jetty-server,tests/test-http-client-transport -am -DexcludedGroups=external,large-disk-resource,stress,slow,flaky -Dnjord.basedir=/tmp/.njord -Dmaven.buildNumber.skip=true -Dmaven.test.failure.ignore=true clean package
   runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: jetty-client-10.0.26.1-backpatch-00003-tests.zip
-  report_sha256: 97a1115412cebe3616e245ecc3de71fc74145ade6bfe42e986676fd3720a1ee0
+  report: jetty-util-10.0.26.1-backpatch-00004-tests.zip
+  report_sha256: 9311a69f16f2c3096edea32e38583a088678408c9685e26db5dff9a88a7ac040
   result: pass
-  note: 9589 tests at the patch commit, 270 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 10.0.26 jars name Build-Jdk-Spec 17).
+  note: "9589 tests at the patch commit, 270 of them skipped by the suite, 0 failed, 0 errors. CVE-2025-11143: 9 of 402 of its tests (HttpURITest) fail without the fix released in counter 00001 and 0 of 402 with it. CVE-2026-2332: 4 of 199 of its tests (ChunkSizeExtensionTest,HttpParserTest) fail without the fix released in counter 00002 and 0 of 199 with it. CVE-2026-6790: 3 of 336 of its tests (RequestTest,HttpClientTest) fail without the fix released in counter 00003 and 0 of 336 with it. Built and tested on Zulu 17.0.16 (Central's 10.0.26 jars name Build-Jdk-Spec 17)."
