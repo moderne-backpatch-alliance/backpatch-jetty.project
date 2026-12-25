@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 11.0.26.1-backpatch-00003
+release: 11.0.26.1-backpatch-00004
 baseline: v11.0.26+backpatch.baseline
 fixes:
   - cve: CVE-2025-11143
@@ -29,12 +29,11 @@ fixes:
     artifacts:
       - org.eclipse.jetty:jetty-client
       - org.eclipse.jetty:jetty-server
-    note: New in this release; ported onto 11.0.26; fixed at 11.0.26.1-backpatch-00003 (backpatch-jetty.project@1737d75).
+    note: Carried from 11.0.26.1-backpatch-00003; ported onto 11.0.26; fixed at 11.0.26.1-backpatch-00003 (backpatch-jetty.project@1737d75).
 tests:
-  commit: 1737d75ee00d7b450b9a9b7506711f5069325abc
-  command: mvn -B -T1 -pl jetty-util,jetty-http,jetty-client,jetty-server,tests/test-http-client-transport -am -DexcludedGroups=external,large-disk-resource,stress,slow,flaky -Dnjord.basedir=/tmp/.njord -Dmaven.buildNumber.skip=true -Dmaven.test.failure.ignore=true clean package
-  runtime: openjdk version 17.0.16 2025-07-15 LTS, Apache Maven 3.9.16
-  report: jetty-client-11.0.26.1-backpatch-00003-tests.zip
-  report_sha256: 8b5a1e52a2df182fe5ac703f10d489475540b7d700b9830790f06918e3c424aa
+  commit: 7f3437bc6504a4672e54791126e2482c656ee497
+  command: none in this repository
+  runtime: none, no build or test ran for this release
+  report: carried, see the evidence of the release named in the note
   result: pass
-  note: 9589 tests at the patch commit, 270 of them skipped by the suite, 0 failed, 0 errors. Built and tested on Zulu 17.0.16 (Central's 11.0.26 jars name Build-Jdk-Spec 17).
+  note: "this release is a tooling update, it carries no new fix, nothing ran here; its test provenance is tooling-2026-12-25-jetty-11.0: a tooling update of moderne-backpatch-alliance/backpatch-jetty.project at v11.0.26.1-backpatch-00003, whose .backpatch/patch-evidence.yaml says what ran"
